@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBORG // Next-Gen Neural Interfaces</title>
+    <style>
+        /* CSS RESET & VARIABLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        :root {
+            --bg-color: #08080c;
+            --card-bg: #111116;
+            --neon-cyan: #00f0ff;
+            --neon-pink: #ff0055;
+            --text-main: #e2e8f0;
+            --text-muted: #748393;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* NAVIGATION */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.15);
+            background: rgba(8, 8, 12, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--neon-cyan);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem 5%;
+            position: relative;
+        }
+
+        /* Digital Grid Background */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(0, 240, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+        }
+
+        .hero-tag {
+            color: var(--neon-pink);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span {
+            color: transparent;
+            -webkit-text-stroke: 1px var(--neon-cyan);
+        }
+
+        .hero p {
+            max-width: 600px;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-btn {
+            background: transparent;
+            color: var(--neon-cyan);
+            border: 1px solid var(--neon-cyan);
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.1);
+        }
+
+        .cta-btn:hover {
+            background: var(--neon-cyan);
+            color: var(--bg-color);
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.4);
+            font-weight: bold;
+        }
+
+        /* MODULES / FEATURES SECTION */
+        .modules {
+            padding: 5rem 5%;
+            background-color: #0c0c12;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: inline-block;
+            border-bottom: 2px solid var(--neon-pink);
+            padding-bottom: 0.5rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            padding: 2.5rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .card:hover {
+            border-color: var(--neon-cyan);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 240, 255, 0.05);
+        }
+
+        .card-num {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 0.8rem;
+            color: var(--neon-pink);
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 3rem 1.5rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* RESPONSIVE DESIGN (MOBILE OPTIMIZATION) */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .nav-links {
+                gap: 1.5rem;
+            }
+
+            .hero {
+                min-height: 70vh;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">NEURO//<span>CYB</span></div>
+        <ul class="nav-links">
+            <li><a href="#about">Specs</a></li>
+            <li><a href="#modules">Augments</a></li>
+            <li><a href="#system">Terminal</a></li>
+        </ul>
+    </header>
+
+    <main>
+        <section class="hero" id="about">
+            <div class="hero-tag">System Initialization Active</div>
+            <h1>Upgrade The <span>Biological</span> Frame</h1>
+            <p>Integrate next-generation cybernetic augmentations. Achieve real-time data visual telemetry, sub-dermal grid architecture, and synthetic neural latency processing.</p>
+            <button class="cta-btn" onclick="triggerSystemCheck()">Initialize Sync</button>
+        </section>
+
+        <section class="modules" id="modules">
+            <div class="section-header">
+                <h2>Available Augments</h2>
+            </div>
+            <div class="grid">
+                <div class="card">
+                    <span class="card-num">[MOD_01]</span>
+                    <h3>Neural Uplink</h3>
+                    <p>Establish persistent, low-latency data transmissions directly between biological cerebral pathways and external mainframes.</p>
+                </div>
+                <div class="card">
+                    <span class="card-num">[MOD_02]</span>
+                    <h3>Ocular HUD</h3>
+                    <p>Layer environmental telemetry, heat signatures, and tactical mapping directly over your primary visual spectrum field.</p>
+                </div>
+                <div class="card">
+                    <span class="card-num">[MOD_03]</span>
+                    <h3>Biometric Core</h3>
+                    <p>Sub-dermal micro-fusion battery cells offering self-sustaining energy loops without required down-time configuration.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>SYSTEM_STATUS // OPERATIONAL &copy; 2026 NEUROCYB LABS. SECURITY PROTOCOLS ENABLED.</p>
+    </footer>
+
+    <script>
+        function triggerSystemCheck() {
+            alert("Connecting to neural interface... Sync sequence successful.");
+            console.log("Cyborg protocols fully synchronized.");
+        }
+    </script>
+</body>
+</html>
